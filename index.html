@@ -497,9 +497,9 @@ g("خدمات أخرى","Autres services",[]);
 }else{
 if(l==="master"){g("مذكرة ماستر - رياضيات، أدب عربي، تحليل محتوى، حقوق، إعلام آلي","Mémoire de master : mathématiques, lettres arabes, analyse de contenu, droit, informatique",[],PT(35000,null,null,null,5000,8000,-1));g("مذكرة ماستر - موارد بشرية، محاسبة وما شابهها","Mémoire de master : ressources humaines, comptabilité et similaires",[],PT(28000,null,null,null,5000,8000,-1))}
 if(l==="lic"||l==="nur"||l==="oth"){g("مذكرة ليسانس / تقرير تربص (حتى 30 صفحة)","Mémoire de licence / rapport de stage (jusqu'à 30 pages)",[],PT(15000,null,null,null));g("مذكرة ليسانس / تقرير تربص (حتى 50 صفحة)","Mémoire de licence / rapport de stage (jusqu'à 50 pages)",[],PT(18000,null,null,null))}
-if(l==="ts"||l==="nur"||l==="oth")g("مذكرة تقني سامي Technicien supérieur","Mémoire de technicien supérieur",[],PT(30000,null,null,null));
+if(l==="ts"||l==="nur"||l==="oth")g("مذكرة تقني سامي Technicien supérieur","Mémoire de technicien supérieur",[],PT(30000,null,null,null,5000,8000,-1));
 if(l==="oth"){g("مذكرة ماستر - رياضيات، أدب عربي، تحليل محتوى، حقوق، إعلام آلي","Mémoire de master : mathématiques, lettres arabes, analyse de contenu, droit, informatique",[],PT(35000,null,null,null,5000,8000,-1));g("مذكرة ماستر - موارد بشرية، محاسبة وما شابهها","Mémoire de master : ressources humaines, comptabilité et similaires",[],PT(28000,null,null,null,5000,8000,-1))}
-g("Avant projets الجانب المنهجي (الخطة، الإشكالية، الفرضيات، الدراسات السابقة...)","Avant-projets : volet méthodologique",vs([l==="master"?"مشروع أولي: خطة":"مشروع أولي لمذكرة ليسانس"]));
+g("Avant projets الجانب المنهجي (الخطة، الإشكالية، الفرضيات، الدراسات السابقة...)","Avant-projets : volet méthodologique",vs([(l==="master"||l==="ts")?"مشروع أولي: خطة":"مشروع أولي لمذكرة ليسانس"]));
 g("تحليل إحصائي Statistiques","Analyse statistique",vs(["تحليل إحصائي"]));
 g("تنسيق نهائي Mise en page","Mise en page finale",vs(["تنسيق الوثائق"]));
 g("عرض تقديمي - PowerPoint","Présentation PowerPoint",vs([ppt,"عرض PowerPoint لبحث"]));
