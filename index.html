@@ -630,7 +630,7 @@ function sendOrder(){
 var keep=lang;lang="ar";var sv,fixed=0,vague=false,rep="";
 try{sv=W.sel.map(function(k){var x=svcByKey(k),i=x.it,pi=payInfo(i),dt=W.det[k]||{},o={};extras(dt,x.g).forEach(function(r){o[r[0]]=r[1]});if(dt.title)o["الموضوع"]=dt.title;if(dt.parts)o["الأجزاء"]=dt.parts;return {name:i.ar,price:priceTxt(i),pay:pi.full?"دفع كامل قبل البدء":"بتسبيق "+pi.dep+" دج",det:o}});
 W.sel.forEach(function(k){var i=svcByKey(k).it;if(i.from||i.u||i.np)vague=true;else fixed+=i.p})}finally{lang=keep}
-var body={name:"طلب من المنصة",phone:"",email:"",level:lvObj().ar,spec:W.spec+" - "+W.uni,services:sv,total:(vague?"من ":"")+fixed+" دج",source:"platform"};
+var code=String(Date.now()).slice(-9);var body={name:"زائر المنصة (رمز "+code+")",phone:"0"+code,email:"",level:lvObj().ar,spec:W.spec+" - "+W.uni,services:sv,total:(vague?"من ":"")+fixed+" دج",source:"platform"};
 return fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)}).then(function(r){return r.json()}).then(function(j){return !!(j&&j.ok)});
 }
 var __sent="",__busy=false;
