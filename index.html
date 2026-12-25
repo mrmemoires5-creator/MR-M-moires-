@@ -630,6 +630,7 @@ function sendOrder(){
 var keep=lang;lang="ar";var sv,fixed=0,vague=false,rep="";
 try{sv=W.sel.map(function(k){var x=svcByKey(k),i=x.it,pi=payInfo(i),dt=W.det[k]||{},o={};extras(dt,x.g).forEach(function(r){o[r[0]]=r[1]});if(dt.title)o["الموضوع"]=dt.title;if(dt.parts)o["الأجزاء"]=dt.parts;return {name:i.ar,price:priceTxt(i),pay:pi.full?"دفع كامل قبل البدء":"بتسبيق "+pi.dep+" دج",det:o}});
 W.sel.forEach(function(k){var i=svcByKey(k).it;if(i.from||i.u||i.np)vague=true;else fixed+=i.p})}finally{lang=keep}
+var pn=String(W.phone||"").replace(/\D/g,"");if(/^0\d{9}$/.test(pn))pn="213"+pn.slice(1);if(sv&&sv[0])sv[0].det["🟢 تواصل عبر الواتس"]="https://wa.me/"+pn;
 var body={name:"عميل المنصة",phone:W.phone,email:"",level:lvObj().ar,spec:W.spec+" - "+W.uni,services:sv,total:(vague?"من ":"")+fixed+" دج",source:"platform"};
 return fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)}).then(function(r){return r.json()}).then(function(j){return !!(j&&j.ok)});
 }
