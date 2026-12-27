@@ -584,7 +584,11 @@ var a=x.it.ar,lp=W.lvl==="phd"?"doctorate":null,M=[
 [/^الفصل المنهجي/,{service:"memoir",scope:"methodological",level:"doctorate",variablesCount:3}],[/^مقدمة عامة وخاتمة/,{service:"memoir",scope:"intro_conclusion",level:"doctorate"}],
 [/^أطروحة طب/,{service:"memoir",scope:"full",level:"doctorate",medicine:true}],[/^أطروحة دكتوراه كاملة/,{service:"memoir",scope:"full",level:"doctorate"}],[/^الجانب النظري وحده/,{service:"memoir",scope:"theory",level:"doctorate"}],[/^الجانب التطبيقي وحده/,{service:"memoir",scope:"applied",level:"doctorate"}]];
 for(var j=0;j<M.length;j++)if(M[j][0].test(a))return [mk(M[j][1])];return null}
-function engQuote(k,x){var sv=engSvcs(k,x);if(!sv)return null;return PricingEngine.quote({level:LVMAP[W.lvl]||"master",field:W.spec,services:sv},PRICING)}
+function pptYes(k,x){var d=W.det[k]||{},QS=qFor(x.g)||[],r=d.ppt==="نعم";QS.forEach(function(q,ix){if(q[0]!=="T"&&/PowerPoint/i.test(q[1]||"")&&/^نعم/.test(d["q"+ix]||""))r=true});return r}
+function engQuote(k,x){var sv=engSvcs(k,x);if(!sv)return null;
+if(pptYes(k,x)&&!sv.some(function(z){return /ppt|PPT|exposePPT/i.test(z.service)})){var m=sv.filter(function(z){return z.service==="memoir"})[0],c=sv.filter(function(z){return z.service==="conference"})[0];
+if(c)sv.push({service:"conferencePPT",key:k});else if(m)sv.push({service:"ppt",level:m.level,key:k,hasSummary:false,wholeWorkWithUs:false})}
+return PricingEngine.quote({level:LVMAP[W.lvl]||"master",field:W.spec,services:sv},PRICING)}
 function svcByKey(k){var x=svcByKey0(k);var q=null;try{q=engQuote(k,x)}catch(e){q=null}if(!q)return x;
 var it=Object.assign({},x.it);delete it.exi;delete it.u;delete it.from;delete it.np;delete it.n;
 it.q=q;it.p=q.total;if(q.manualReview.needed){if(q.total>0)it.from=1;else it.np=1}else if(q.approx)it.from=1;
