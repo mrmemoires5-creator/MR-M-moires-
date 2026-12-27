@@ -3,7 +3,7 @@
 (function (root) {
   var RANK = { "من 15 إلى 20 يوما": 3, "أسبوع": 2, "يومان": 1 };
   var LAW = /قانون|حقوق|droit|law|juridi/i;
-  var TECH = /طب|جراح|هندس|فيزياء|كيمياء|رياضيات|إعلام آلي|معلوماتية|بيولوجيا|صيدلة|علوم دقيقة|médec|chirurg|ing[ée]nie|informatique|math|physi|chimi|medicine|surgery|engineer/i;
+  var TECH = /طب|جراح|هندس|فيزياء|كيمياء|رياضيات|إعلام آلي|معلوماتية|بيولوجيا|صيدلة|علوم دقيقة|علوم الطبيعة|علوم الحياة|كهرباء|ميكانيك|مدنية|معمارية|جيولوجيا|زراعة|فلاحة|ذكاء اصطناعي|pharm|biolog|sant[ée]|v[ée]t[ée]rin|agronom|g[ée]olog|[ée]lectr|m[ée]can|g[ée]nie|architect|médec|chirurg|ing[ée]nie|informatique|math|physi|chimi|medicine|surgery|engineer/i;
   var MED = /طب|جراح|médec|chirurg|medicine|surgery/i;
   var ANALYTIC = /قانون|حقوق|تاريخ|أدب|فلسفة|لغة|شريعة|إسلامية|droit|histoire|littér|philosoph|law|history|literature/i;
 
@@ -134,8 +134,10 @@
       case "refsOnly":
         one("المراجع", cfg.refsOnly + (s.withPreviousStudies ? cfg.previousStudies : 0)); ctx.full(); break;
       case "stats":
-        if ((s.questionnaireItems || 0) > cfg.stats.maxQuestions || (s.respondents || 0) > cfg.stats.maxRespondents) { ctx.manual("حجم التحليل الإحصائي يتجاوز الحد الأساسي"); break }
-        one("تحليل إحصائي", cfg.stats.basic); dep(); break;
+        one("تحليل إحصائي", cfg.stats.basic); dep();
+        if (!s.questionnaireItems || !s.respondents) ctx.manual("عدد الأسئلة أو المستجوبين غير محدد");
+        else if (s.questionnaireItems > cfg.stats.maxQuestions || s.respondents > cfg.stats.maxRespondents) ctx.manual("حجم التحليل الإحصائي يتجاوز الحد الأساسي، يحدد السعر بعد المراجعة");
+        break;
       case "questionnaire": one("استبيان", isDoc ? cfg.questionnaire.doctorate : cfg.questionnaire.master); ctx.full(); break;
       case "formatting": {
         if (s.wholeWorkWithUs) { one("التنسيق النهائي ضمن العمل", 0, { kind: "included" }); break }

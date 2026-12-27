@@ -63,5 +63,8 @@ check("38", "ثابتة: 1500 لا تتغير", q("licence", [{ service: "expose
 check("39", "تجاوز مستوى الخدمة: ليسانس داخل طلب ماستر", q("master", [{ ...M, scope: "full", level: "licence", pagesRequested: 40 }]), { total: 20000 });
 check("40", "المراجع مع الدراسات السابقة", q("master", [{ service: "refsOnly", withPreviousStudies: true }]), { total: 10500, fullPay: true });
 check("41", "تنسيق ماستر بالصفحة تقريبي", q("master", [{ service: "formatting", pagesRequested: 50, formattingDensity: "low" }]), { total: 4000 });
+check("42", "إحصاء بلا أعداد: مراجعة مع حد أدنى", q("master", [{ service: "stats" }]), { manual: true, total: 10000 });
+check("43", "إحصاء ضمن الحد الأساسي", q("master", [{ service: "stats", questionnaireItems: 12, respondents: 40 }]), { manual: false, total: 10000 });
+check("44", "مقال صيدلة تقني", q("master", [{ service: "article", field: "Pharmacie" }]), { total: 30000 });
 console.log(out.join("\n")); console.log("\nنجح " + pass + " وفشل " + fail);
 process.exit(fail ? 1 : 0);
