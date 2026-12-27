@@ -341,7 +341,7 @@ var CATS=[
 {ar:"مراجعة شاملة لأطروحة بالفرنسية",fr:"Révision complète d'une thèse en français",p:150,u:{ar:"للصفحة",fr:"par page"}},
 {ar:"عرض PowerPoint للمناقشة مع الملخص",fr:"PowerPoint de soutenance avec résumé",p:8000,n:{ar:"دفع كامل قبل بدء العمل.",fr:"Paiement intégral avant le début du travail."}}]},
 {id:"master",ar:"ماستر",fr:"Master",items:[
-{ar:"مذكرة ماستر كاملة",fr:"Mémoire de master complet",p:28000,from:1},
+{ar:"مذكرة ماستر كاملة",fr:"Mémoire de master complet",p:30000},
 {ar:"ملف مؤسسة ناشئة Startup",fr:"Dossier start-up",p:35000},
 {ar:"فصل من المذكرة",fr:"Un chapitre du mémoire",p:6000,from:1},
 {ar:"مشروع أولي: خطة مؤقتة ومراجع أولية",fr:"Avant-projet : plan provisoire et références initiales",p:5000},
@@ -517,11 +517,11 @@ g("سيرة ذاتية CV","CV",[]);
 g("Poster","Poster",vs(["ملصق علمي"]));
 g("خدمات أخرى","Autres services",[]);
 }else{
-if(l==="master"){g("مذكرة ماستر - رياضيات، أدب عربي، تحليل محتوى، حقوق، إعلام آلي","Mémoire de master : mathématiques, lettres arabes, analyse de contenu, droit, informatique",[],PT(35000,null,null,null,5000,8000,-1));g("مذكرة ماستر - موارد بشرية، محاسبة وما شابهها","Mémoire de master : ressources humaines, comptabilité et similaires",[],PT(28000,null,null,null,5000,8000,-1))}
+if(l==="master"){g("مذكرة ماستر كاملة","Mémoire de master complet",[],PT(30000,null,null,null,5000,8000,-1))}
 if(l==="lic"||l==="nur"||l==="oth"){g("مذكرة ليسانس / تقرير تربص (حتى 30 صفحة)","Mémoire de licence / rapport de stage (jusqu'à 30 pages)",[],PT(15000,null,null,null));g("مذكرة ليسانس / تقرير تربص (حتى 50 صفحة)","Mémoire de licence / rapport de stage (jusqu'à 50 pages)",[],PT(18000,null,null,null))}
-if(l==="form"){g("مذكرة تكوين (حتى 30 صفحة)","Mémoire de formation (jusqu'à 30 pages)",[],PT(15000,null,null,null));g("مذكرة تكوين (حتى 50 صفحة)","Mémoire de formation (jusqu'à 50 pages)",[],PT(18000,null,null,null));g("مذكرة تكوين (أكثر من 50 صفحة) - رياضيات، أدب عربي، تحليل محتوى، حقوق، إعلام آلي","Mémoire de formation (plus de 50 pages) : mathématiques, lettres arabes, analyse de contenu, droit, informatique",[],PT(35000,null,null,null,5000,8000,-1));g("مذكرة تكوين (أكثر من 50 صفحة) - موارد بشرية، محاسبة وما شابهها","Mémoire de formation (plus de 50 pages) : ressources humaines, comptabilité et similaires",[],PT(28000,null,null,null,5000,8000,-1))}
+if(l==="form"){g("مذكرة تكوين (حتى 30 صفحة)","Mémoire de formation (jusqu'à 30 pages)",[],PT(15000,null,null,null));g("مذكرة تكوين (حتى 50 صفحة)","Mémoire de formation (jusqu'à 50 pages)",[],PT(18000,null,null,null));g("مذكرة تكوين (أكثر من 50 صفحة)","Mémoire de formation (plus de 50 pages)",[],PT(30000,null,null,null,5000,8000,-1))}
 if(l==="ts"||l==="nur"||l==="oth")g("مذكرة تقني سامي Technicien supérieur","Mémoire de technicien supérieur",[],PT(30000,null,null,null,5000,8000,-1));
-if(l==="oth"){g("مذكرة ماستر - رياضيات، أدب عربي، تحليل محتوى، حقوق، إعلام آلي","Mémoire de master : mathématiques, lettres arabes, analyse de contenu, droit, informatique",[],PT(35000,null,null,null,5000,8000,-1));g("مذكرة ماستر - موارد بشرية، محاسبة وما شابهها","Mémoire de master : ressources humaines, comptabilité et similaires",[],PT(28000,null,null,null,5000,8000,-1))}
+if(l==="oth"){g("مذكرة ماستر كاملة","Mémoire de master complet",[],PT(30000,null,null,null,5000,8000,-1))}
 g("Avant projets الجانب المنهجي (الخطة، الإشكالية، الفرضيات، الدراسات السابقة...)","Avant-projets : volet méthodologique",vs([(l==="master"||l==="ts")?"مشروع أولي: خطة":"مشروع أولي لمذكرة ليسانس"]));
 g("تحليل إحصائي Statistiques","Analyse statistique",vs(["تحليل إحصائي"]));
 g("تنسيق نهائي Mise en page","Mise en page finale",vs(["تنسيق الوثائق"]));
