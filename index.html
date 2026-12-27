@@ -779,7 +779,7 @@ document.getElementById("stc").textContent=s.cap;var cur="";try{cur=localStorage
 document.getElementById("str").innerHTML=["\u2764\uFE0F","\uD83D\uDC4D","\uD83D\uDC4F","\uD83D\uDD25"].map(function(e){return "<button type=\"button\" class=\""+(e===cur?"on":"")+"\" data-e=\""+e+"\">"+e+"</button>"}).join("");
 document.querySelectorAll("#str button").forEach(function(b){b.onclick=function(){stReact(s.name,b.getAttribute("data-e"));document.querySelectorAll("#str button").forEach(function(x){x.classList.toggle("on",x===b)})}})}
 function stClose(){var v=document.getElementById("stv");v.classList.remove("on");document.getElementById("stm").innerHTML=""}
-function stDraw(){var sec=document.getElementById("stories");if(!__st.length){sec.hidden=true;return}sec.hidden=false;document.getElementById("st-t").textContent=L("قصصنا","Nos stories");
+function stDraw(){var sec=document.getElementById("stories");if(!__st.length){sec.hidden=true;return}sec.hidden=false;document.getElementById("st-t").textContent="Story";
 document.getElementById("strail").innerHTML=__st.map(function(s,i){return "<button class=\"st\" type=\"button\" data-i=\""+i+"\"><div class=\"rg\">"+(s.vid?"<video src=\""+s.url+"#t=0.1\" muted preload=\"metadata\"></video>":"<img src=\""+s.url+"\" loading=\"lazy\" alt=\"\">")+"</div><span>"+esc(s.cap)+"</span></button>"}).join("");
 document.querySelectorAll("#strail .st").forEach(function(b){b.onclick=function(){stShow(+b.getAttribute("data-i"))}})}
 function renderStories(){if(__st.length){stDraw();return}
