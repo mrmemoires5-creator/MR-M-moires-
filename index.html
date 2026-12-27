@@ -81,6 +81,7 @@ header.top{position:sticky;top:0;z-index:20;background:rgba(11,31,75,.96);backdr
 <a class="btn btn-hl" href="#order" data-k="cta_short"></a>
 </div>
 </header>
+<section class="sec" id="stories" hidden><div class="wrap"><h2 class="title" id="st-t"></h2><div class="strail" id="strail"></div></div></section>
 
 <style>
 .hero{background:var(--navy);color:#fff;position:relative;overflow:hidden;padding:56px 0 72px}
@@ -230,10 +231,9 @@ details.pl[open]>summary{background:var(--navy);color:#fff}
 #cprev{inset-inline-start:-6px}#cnext{inset-inline-end:-6px}[dir=rtl] .cbtn{transform:translateY(-50%) scaleX(-1)}
 @media(min-width:900px){.slide{flex-basis:260px}.track{justify-content:center}}
 footer .fsoc a{display:inline-block;padding:12px 8px}.rc cite{display:block;margin-top:12px;font-style:normal;color:var(--mute);font-size:.9rem}
-.strail{display:flex;gap:16px;overflow-x:auto;padding:8px 4px 14px;scrollbar-width:thin}.st{flex:none;width:92px;border:0;background:none;cursor:pointer;display:grid;gap:8px;justify-items:center;font:600 .78rem var(--body);color:var(--navy);padding:0}.st .rg{width:88px;height:88px;border-radius:50%;padding:3px;background:conic-gradient(var(--hl),#FF9F1C,var(--hl))}.st .rg>*{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid #fff;display:block;background:var(--navy)}.st span{max-width:92px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#stories{padding:14px 0 4px;background:#fff;border-bottom:1px solid #E6EAF5}#stories .title{font-size:1.15rem;margin:0 0 4px}.strail{display:flex;gap:16px;overflow-x:auto;padding:8px 4px 14px;scrollbar-width:thin}.st{flex:none;width:92px;border:0;background:none;cursor:pointer;display:grid;gap:8px;justify-items:center;font:600 .78rem var(--body);color:var(--navy);padding:0}.st .rg{width:88px;height:88px;border-radius:50%;padding:3px;background:conic-gradient(var(--hl),#FF9F1C,var(--hl))}.st .rg>*{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid #fff;display:block;background:var(--navy)}.st span{max-width:92px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #stv{position:fixed;inset:0;z-index:100;background:rgba(5,10,28,.94);display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:14px}#stv.on{display:flex}#stv .md{max-width:min(94vw,460px);max-height:68vh;border-radius:18px;background:#000}#stv .cp{color:#fff;font-weight:700;text-align:center;max-width:460px}#stv .rx{display:flex;gap:10px}#stv .rx button{min-width:54px;min-height:54px;border-radius:50%;border:2px solid #4A63A8;background:transparent;font-size:1.6rem;cursor:pointer}#stv .rx button.on{background:var(--hl);border-color:var(--hl)}#stv .nv{display:flex;gap:12px}#stv .nv button,#stv .x{min-height:46px;min-width:46px;border-radius:12px;border:2px solid #4A63A8;background:transparent;color:#fff;font-size:1.2rem;cursor:pointer}#stv .x{position:absolute;top:14px;inset-inline-end:14px}
 </style>
-<section class="sec" id="stories" hidden><div class="wrap"><h2 class="title" id="st-t"></h2><div class="strail" id="strail"></div></div></section>
 <div id="stv" role="dialog" aria-modal="true"><button class="x" type="button" id="stx" aria-label="close">&#10005;</button><div id="stm"></div><div class="cp" id="stc"></div><div class="rx" id="str"></div><div class="nv"><button type="button" id="stp" aria-label="prev">&#10094;</button><button type="button" id="stn" aria-label="next">&#10095;</button></div></div>
 <section class="sec" id="reviews" hidden>
 <div class="wrap">
